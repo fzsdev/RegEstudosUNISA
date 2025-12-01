@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registro de Tempo de Estudos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="container">
+
+    <img src="assets/unisa-logo.png" alt="UNISA" class="uni-logo">
+
+    <div class="theme-control" role="region" aria-label="Controle de tema">
+      <label class="switch" title="Alternar tema">
+        <input id="theme-toggle" type="checkbox" aria-label="Alternar tema">
+        <span class="slider"></span>
+      </label>
+      <span id="theme-label" class="theme-label">Dark mode: off</span>
+    </div>
+
+    <div class="header-row" aria-hidden="false">
+      <h1>
+        <span class="h1-icon">💻</span>
+        Registro de Tempo de Estudos
+        <br>
+        <span class="h1-sub">Análise e Desenvolvimento de Sistemas -
+          Unisa</span>
+      </h1>
+    </div>
+
+    <section class="card form-card">
+      <h2>Registrar estudo</h2>
+
+      <form id="study-form">
+        <label for="subject">Matéria</label>
+        <select id="subject" required>
+          <option>Arquitetura de Computadores e Sistemas Operacionais</option>
+          <option>Meio Ambiente e Sustentabilidade</option>
+          <option>Modelagem de Processos</option>
+          <option>Segurança da Informação</option>
+          <option>Gestão da Informação e do Conhecimento</option>
+          <option>Projeto Integrador: Teste de Software</option>
+          <option>Redes de Computadores e Sistemas Distribuídos</option>
+          <option>Virtualização e Redes em Nuvem</option>
+          <option>Criptografia e Segurança na WEB</option>
+          <option>Data Science e Big Data</option>
+          <option>Engenharia de Software</option>
+          <option>Ethical Hacking</option>
+          <option>Ética, Diversidade e Direitos Humanos</option>
+          <option>Análise e Perícia Computacional Forense</option>
+          <option>Gestão de Projetos</option>
+          <option>Lógica de Programação e Estrutura de Dados</option>
+          <option>Projeto Integrador: Laboratório de Programação</option>
+          <option>Análise e Projeto de Sistemas</option>
+          <option>Bancos de Dados</option>
+          <option>Mapeamento de Processos</option>
+          <option>Sistemas de Informação</option>
+          <option>Gestão Empreendedora e Inovação</option>
+          <option>Programação Orientada a Objetos</option>
+          <option>Projeto Integrador: Desenvolvimento de Sistemas</option>
+          <option>Governança em Tecnologia da Informação</option>
+          <option>Técnicas de Programação</option>
+          <option>Projeto Integrador: Programação Web</option>
+          <option>Sistemas Inteligentes</option>
+          <option>Tecnologias Emergentes</option>
+        </select>
+
+        <label for="hours">Horas estudadas (decimal, ex: 1.5)</label>
+        <input id="hours" type="number" step="0.25" min="0.0" required>
+
+        <label for="note">Observação (opcional)</label>
+        <input id="note" type="text" maxlength="120"
+          placeholder="Ex: revisão capítulo 3">
+
+        <div class="actions">
+          <button type="submit" id="save-btn" class="primary">Registrar</button>
+          <button type="button" id="clear-btn" class="secondary">Limpar
+            todos</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <h2>Registros</h2>
+      <div id="summary" class="summary">
+        <div class="summary-title">Total de estudo: <strong id="total-hours">0
+            h</strong></div>
+      </div>
+
+      <ul id="records" class="records">
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

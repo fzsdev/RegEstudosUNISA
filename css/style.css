@@ -1,0 +1,542 @@
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --accent:#556bff;
+  --muted:#6b7280;
+  --shadow:rgba(15,23,42,0.06);
+  --radius:10px;
+  --max-width:1100px;
+  --container-gap:26px;
+  --card-border:#eef3f8;
+  --bg-dark:#081428;
+  --card-dark:#0f2130;
+  --muted-dark:#a9bdcf;
+  --accent-dark:#7a6cff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:#0f1724;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+  max-width:var(--max-width);
+  margin:28px auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  grid-template-rows:auto auto;
+  gap:var(--container-gap);
+  align-items:start;
+  position:relative;
+}
+
+.uni-logo{grid-column:1/2;grid-row:1/2;justify-self:start;align-self:start;width:150px;height:auto;object-fit:contain;margin-left:4px}
+
+.theme-control{grid-column:2/3;grid-row:1/2;justify-self:end;align-self:start;display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);border:1px solid rgba(12,18,34,0.04)}
+
+.header-row{grid-column:1/-1;grid-row:1/2;justify-self:center;align-self:center;text-align:center;pointer-events:none}
+h1{margin:0;font-size:22px;font-weight:700;color:#111827;display:inline-block;line-height:1.1;pointer-events:auto}
+.h1-icon{margin-right:6px}
+.h1-sub{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:6px}
+
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 18px var(--shadow);border:1px solid var(--card-border)}
+.form-card{grid-column:1/2;grid-row:2/3;min-height:220px}
+.list-card{grid-column:2/3;grid-row:2/3}
+.card h2{margin:0 0 12px 0;font-size:16px;font-weight:700;color:#0f1724}
+.summary{margin-bottom:10px}
+.summary-title{font-size:13px;color:#374151;font-weight:700}
+
+.form-card label{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.form-card select,.form-card input[type="number"],.form-card input[type="text"]{width:100%;padding:10px 12px;margin-top:6px;border-radius:8px;border:1px solid #e6edf6;background:#fff;font-size:14px;color:#0f1724}
+.actions{display:flex;gap:10px;margin-top:16px}
+button{border:0;cursor:pointer;padding:9px 14px;border-radius:8px;font-weight:600;font-size:14px;box-shadow:0 2px 6px rgba(2,6,23,0.04)}
+button.primary{background:var(--accent);color:#fff}
+button.secondary{background:#f3f4f6;color:#111;border:1px solid #e6edf6}
+
+.records{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:12px}
+.record-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-radius:8px;border:1px solid #eef3f8;background:#fff}
+.record-left{display:flex;flex-direction:column}
+.record-subject{font-weight:700;font-size:14px;color:#0f1724}
+.record-hours{font-size:13px;color:var(--muted);margin-top:6px}
+.record-actions .btn-delete{padding:6px 10px;font-size:13px;border-radius:8px;border:1px solid #e6edf6;background:#fff;color:#111;cursor:pointer}
+
+@media (max-width:880px){
+  .container{grid-template-columns:1fr;margin:18px auto;padding:14px;gap:16px}
+  .uni-logo{justify-self:center;margin-left:0}
+  .theme-control{justify-self:center}
+  .header-row{grid-row:1/2;margin-top:6px}
+  .form-card{grid-column:1/2}
+  .list-card{grid-column:1/2}
+}
+
+body.dark{background:var(--bg-dark);color:#e8f2ff}
+body.dark h1{color:#fafafa}
+body.dark .card{background:var(--card-dark);border-color:rgba(255,255,255,0.04);color:rgba(255,255,255,0.92)}
+body.dark .theme-control{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03)}
+body.dark .form-card select,body.dark .form-card input[type="text"],body.dark .form-card input[type="number"]{background:#081426;color:rgba(255,255,255,0.92);border-color:rgba(255,255,255,0.04)}
+
+.switch{display:inline-block;position:relative;width:56px;height:30px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;border-radius:999px;background:#eef3f7;transition:background .18s ease,box-shadow .18s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6),0 6px 18px rgba(2,6,23,0.04);border:1px solid rgba(12,18,34,0.04)}
+.slider:before{content:'';position:absolute;left:4px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#ffffff;box-shadow:0 6px 14px rgba(12,18,34,0.12);transition:transform .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s ease}
+.switch input:checked+.slider{background:var(--accent);border-color:transparent;box-shadow:0 6px 18px rgba(79,84,255,0.18)}
+.switch input:checked+.slider:before{transform:translateX(26px) translateY(-50%);background:#fff}
+body.dark .slider{background:rgba(255,255,255,0.03);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}
+body.dark .switch input:checked+.slider{background:var(--accent-dark, var(--accent));box-shadow:0 6px 18px rgba(20,18,40,0.45)}
+body.dark .slider:before{background:#ffffff;box-shadow:0 6px 14px rgba(0,0,0,0.6)}
+body.dark .card h2{color:rgba(255,255,255,0.92)}
+body.dark .summary-title{color:rgba(255,255,255,0.88)}
+body.dark .form-card label,body.dark .record-hours,body.dark .small,body.dark .theme-label,body.dark .h1-sub{color:rgba(255,255,255,0.78)}
+body.dark .record-subject{color:rgba(255,255,255,0.96)}
+body.dark .record-item{background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.04);color:rgba(255,255,255,0.92)}
+body.dark .record-hours{color:rgba(255,255,255,0.86)}
+/* ---------------------------
+   Paleta e variáveis
+   --------------------------- */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --accent: #556bff;
+  --muted: #6b7280;
+  --shadow: rgba(15, 23, 42, 0.06);
+  --radius: 10px;
+  --max-width: 1100px;
+  --container-gap: 26px;
+  --card-border: #eef3f8;
+
+  /* dark palette (used by body.dark) */
+  --bg-dark: #081428;
+  /* slightly lighter for legibility */
+  --card-dark: #0f2130;
+  /* card a bit lighter than page background */
+  --muted-dark: #a9bdcf;
+  /* muted text readable on dark bg */
+  --accent-dark: #7a6cff;
+  /* accent tuned for dark mode */
+}
+
+/* Reset mínimo */
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #0f1724;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------
+   Layout principal (grid)
+   --------------------------- */
+.container {
+  max-width: var(--max-width);
+  margin: 28px auto;
+  /* espaço superior parecido com a imagem */
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  /* esquerda fluida, direita fixa (registros) */
+  grid-template-rows: auto auto;
+  /* linha do header, linha dos cards */
+  gap: var(--container-gap);
+  align-items: start;
+  position: relative;
+}
+
+/* Logo esquerda */
+.uni-logo {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  justify-self: start;
+  align-self: start;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  margin-left: 4px;
+}
+
+/* Theme control no canto direito */
+.theme-control {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  justify-self: end;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+  border: 1px solid rgba(12, 18, 34, 0.04);
+}
+
+/* Header central que ocupa as duas colunas */
+.header-row {
+  grid-column: 1 / -1;
+  grid-row: 1 / 2;
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  pointer-events: none;
+  /* o header é visual */
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  display: inline-block;
+  line-height: 1.1;
+  pointer-events: auto;
+}
+
+.h1-icon {
+  margin-right: 6px
+}
+
+.h1-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ---------------------------
+   Cards
+   --------------------------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 6px 18px var(--shadow);
+  border: 1px solid var(--card-border);
+}
+
+/* Formulario (lado esquerdo) */
+.form-card {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  min-height: 220px;
+}
+
+/* Lista (lado direito) */
+.list-card {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+/* Titles inside cards */
+.card h2 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f1724;
+}
+
+/* Summary little title (inside right card) */
+.summary {
+  margin-bottom: 10px;
+}
+
+.summary-title {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 700;
+}
+
+/* Inputs e selects */
+.form-card label {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-card select,
+.form-card input[type="number"],
+.form-card input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #e6edf6;
+  background: #fff;
+  font-size: 14px;
+  color: #0f1724;
+}
+
+/* Actions (botões) */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.04);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.secondary {
+  background: #f3f4f6;
+  color: #111;
+  border: 1px solid #e6edf6;
+}
+
+/* Lista de registros (direita) */
+.records {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #eef3f8;
+  background: #fff;
+}
+
+.record-left {
+  display: flex;
+  flex-direction: column
+}
+
+.record-subject {
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f1724
+}
+
+.record-hours {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px
+}
+
+/* small delete button inside records */
+.record-actions .btn-delete {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid #e6edf6;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+
+/* ---------------------------
+   Mobile adjustments
+   --------------------------- */
+@media (max-width: 880px) {
+  .container {
+    grid-template-columns: 1fr;
+    margin: 18px auto;
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .uni-logo {
+    justify-self: center;
+    margin-left: 0
+  }
+
+  .theme-control {
+    justify-self: center
+  }
+
+  .header-row {
+    grid-row: 1/2;
+    margin-top: 6px
+  }
+
+  .form-card {
+    grid-column: 1/2
+  }
+
+  .list-card {
+    grid-column: 1/2
+  }
+}
+
+/* ---------------------------
+   Dark mode (optional)
+   --------------------------- */
+body.dark {
+  background: var(--bg-dark);
+  color: #e8f2ff;
+  /* slightly brighter for better readability */
+}
+
+/* make main title very clear in dark mode */
+body.dark h1 {
+  color: #fafafa;
+}
+
+body.dark .card {
+  background: var(--card-dark);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+/* improve overall text contrast inside cards */
+body.dark .card {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body.dark .theme-control {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+body.dark .form-card select,
+body.dark .form-card input[type="text"],
+body.dark .form-card input[type="number"] {
+  background: #081426;
+  /* a touch lighter than page bg so inputs are distinct */
+  color: #e8f2ff;
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Modern toggle override: only visual adjustments (no layout changes) */
+.switch {
+  display: inline-block;
+  position: relative;
+  width: 56px;
+  height: 30px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #eef3f7;
+  transition: background .18s ease, box-shadow .18s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 18px rgba(2, 6, 23, 0.04);
+  border: 1px solid rgba(12, 18, 34, 0.04);
+}
+
+.slider:before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  /* center vertically */
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(12, 18, 34, 0.12);
+  transition: transform .18s cubic-bezier(.2, .9, .3, 1), box-shadow .18s ease;
+}
+
+.switch input:checked+.slider {
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(79, 84, 255, 0.18);
+}
+
+.switch input:checked+.slider:before {
+  transform: translateX(26px) translateY(-50%);
+  background: #fff;
+}
+
+/* dark-mode friendly track/knob */
+body.dark .slider {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+body.dark .switch input:checked+.slider {
+  background: var(--accent-dark, var(--accent));
+  box-shadow: 0 6px 18px rgba(20, 18, 40, 0.45);
+}
+
+body.dark .slider:before {
+  background: #ffffff;
+  /* white knob maintains contrast on dark bg */
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Dark-mode typography overrides: make gray text more readable (light/soft white) */
+body.dark .card h2 {
+  color: rgba(255, 255, 255, 0.92);
+  /* card titles: very light gray / off-white */
+}
+
+body.dark .summary-title {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.dark .form-card label,
+body.dark .record-hours,
+body.dark .small,
+body.dark .theme-label,
+body.dark .h1-sub {
+  color: rgba(255, 255, 255, 0.78);
+  /* slightly 'stained' white for muted text */
+}
+
+body.dark .record-subject {
+  color: rgba(255, 255, 255, 0.96);
+  /* subject text should be nearly white for readability */
+}
+
+/* Make placeholder-like borders/subtle text slightly visible but not washed out */
+body.dark .form-card select,
+body.dark .form-card input[type="text"],
+body.dark .form-card input[type="number"] {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Make record items look like distinct panels with readable text */
+body.dark .record-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body.dark .record-hours {
+  color: rgba(255, 255, 255, 0.86);
+}
