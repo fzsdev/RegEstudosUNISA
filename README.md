@@ -1,43 +1,36 @@
-# Sistema de Registro de Tempo de Estudos
+# Registro de Tempo de Estudos
 
-Pequeno sistema web para registrar horas de estudo por matéria, usando HTML/CSS/JavaScript e armazenamento em localStorage.
+Este projeto é uma aplicação web simples para registrar e visualizar o tempo dedicado aos estudos por matéria. Foi desenvolvida como uma ferramenta pedagógica e como um artefato de portfólio — útil para estudantes acompanharem seu progresso e para professores visualizarem a rotina de estudos.
 
-Arquivos:
+O que a aplicação faz (descrição detalhada):
 
-- `index.html` - interface principal
-- `css/style.css` - estilos (moved to `css/`)
-- `js/script.js` - lógica e persistência via localStorage (moved to `js/`)
-- `unisa-logo.png` - logo usada no cabeçalho
-- `assets/` - pasta sugerida para recursos (ainda vazia aqui; você pode mover `unisa-logo.png` para `assets/unisa-logo.png` se preferir)
+- Registra sessões de estudo: o usuário informa a matéria, a data e a duração (em minutos ou horas) e salva cada sessão como um registro independente.
+- Persiste localmente: todos os registros são salvos no navegador usando LocalStorage, permitindo que os dados permaneçam entre sessões sem precisar de servidor.
+- Lista e organiza registros: a interface exibe os registros em ordem, com opções para excluir entradas individuais ou limpar todos os registros.
+- Soma total por sessão: o cabeçalho mostra o total acumulado de tempo estudado (soma das durações), oferecendo um panorama rápido do esforço.
+- Filtro/seleção por matéria (UX): a lista de matérias vem preenchida com as disciplinas do curso, facilitando a seleção; o usuário também pode inserir matérias personalizadas dependendo da versão.
+- Tema escuro e responsividade: a interface conta com alternância de tema (claro/escuro) que é persistida, além de um layout responsivo que funciona bem em desktop e mobile.
 
-## Como executar localmente
+Por que isto representa algo relevante:
 
-1. Abra a pasta do projeto no seu navegador (arraste `index.html` para o navegador ou rode um servidor local simples).
-2. Preencha o formulário e clique em "Registrar". Os dados ficam salvos no LocalStorage do navegador.
+- Ferramenta pedagógica: transforma comportamento de estudo em dados concretos, permitindo reflexão e ajuste de hábitos.
+- Simplicidade orientada ao usuário: sem cadastro, login ou servidor — ideal para uso rápido em contexto educacional ou pessoal.
+- Exemplo técnico claro: demonstra boas práticas para uma SPA estática (HTML/CSS/JS), com armazenamento local, separação de responsabilidades e deploy via GitHub Pages.
 
-Comandos úteis (terminal, zsh):
+Decisões técnicas principais (visão rápida):
 
-python3 -m http.server 8000
+- Front-end: HTML5 + CSS3 (variáveis, media queries) e JavaScript vanilla para lógica e DOM.
+- Persistência: LocalStorage com chaves previstas para registros e preferência de tema.
+- Deploy: hospedagem estática via GitHub Pages (site público do projeto disponível).
 
-Depois abra no navegador: <http://localhost:8000>
+Onde encontrar os arquivos mais importantes:
 
-Observações:
+- `index.html` — estrutura e marcação da interface
+- `css/style.css` — estilos principais (tema, layout)
+- `js/script.js` — lógica: adicionar/excluir registros, renderizar lista, persistir em LocalStorage, salvar tema
 
-- O projeto agora inclui uma grade de matérias do curso e um botão de alternância de tema (Modo escuro). A preferência do tema é salva no localStorage e aplicada automaticamente.
-- Estrutura de pastas atualizada para deployment web tradicional: `css/`, `js/`, imagem em `unisa-logo.png`.
-- Estrutura de pastas atualizada para deployment web tradicional: `css/`, `js/`, `assets/` (sugerido para imagens e recursos estáticos).
+Demo pública:
 
-Mover a imagem `unisa-logo.png` para `assets/` (opcional, recomendado):
+<https://fzsdev.github.io/RegEstudosUNISA/>
 
-```bash
-mv unisa-logo.png assets/unisa-logo.png
-```
-
-Se você rodar o comando acima, a referência em `index.html` já foi atualizada para `assets/unisa-logo.png`.
-
-Links simulados de repositório GitHub:
-
-- Repositório: <https://github.com/usuario-simulado/registro-tempo-estudos>
-- Página do projeto: <https://usuario-simulado.github.io/registro-tempo-estudos>
-
-Licença: uso educacional
+Desenvolvido por: [Camila S.](https://github.com/c-camila) e [Felipe Z.](https://github.com/fzsdev)

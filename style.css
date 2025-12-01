@@ -2,21 +2,93 @@
 
 /* minimal root overrides kept comment-free */
 
-h1{margin:0;font-size:24px;text-align:center}
-.h1-sub{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:4px}
-.uni-logo{display:block;margin:0 auto 8px auto;width:140px;max-height:56px;object-fit:contain}
+h1 {
+  margin: 0;
+  font-size: 24px;
+  text-align: center
+}
 
-.container>.theme-control{position:absolute;right:16px;top:12px;display:flex;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.92);box-shadow:0 2px 6px rgba(2,6,23,0.06)}
-body.dark .container>.theme-control{background:rgba(255,255,255,0.03);box-shadow:0 1px 4px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.02)}
+.h1-sub {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 4px
+}
 
-.container>.theme-control .switch{width:56px;height:30px}
-.container>.theme-control .switch .slider{position:absolute;inset:0;border-radius:999px;background:#f3f5f8;transition:all .18s ease;border:1px solid rgba(0,0,0,0.06)}
-.container>.theme-control .switch .slider:before{content:'';position:absolute;left:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(2,6,23,0.12)}
-.container>.theme-control .switch input:checked+.slider{background:var(--accent)}
-.container>.theme-control .switch input:checked+.slider:before{transform:translate(30px,-50%);background:#fff}
+.uni-logo {
+  display: block;
+  margin: 0 auto 8px auto;
+  width: 140px;
+  max-height: 56px;
+  object-fit: contain
+}
 
-.theme-label{margin-left:10px;font-size:13px;color:#374151;font-weight:600}
-body.dark .theme-label{color:#cfe6ff}
+.container>.theme-control {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.06)
+}
+
+body.dark .container>.theme-control {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.02)
+}
+
+.container>.theme-control .switch {
+  width: 56px;
+  height: 30px
+}
+
+.container>.theme-control .switch .slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #f3f5f8;
+  transition: all .18s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06)
+}
+
+.container>.theme-control .switch .slider:before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(2, 6, 23, 0.12)
+}
+
+.container>.theme-control .switch input:checked+.slider {
+  background: var(--accent)
+}
+
+.container>.theme-control .switch input:checked+.slider:before {
+  transform: translate(30px, -50%);
+  background: #fff
+}
+
+.theme-label {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #374151;
+  font-weight: 600
+}
+
+body.dark .theme-label {
+  color: #cfe6ff
+}
+
 /* Placeholder style file kept for backwards compatibility.
    The real stylesheet was moved to css/style.css. */
 
